@@ -1,9 +1,12 @@
-name: Build ThunderFuzz (Windows)
+name: Build ThunderFuzz Pro (Windows)
 
 on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-windows:
@@ -19,10 +22,24 @@ jobs:
       - name: Build VST3 and Standalone
         run: cmake --build build --config Release --parallel
 
-      - name: Upload ThunderFuzz Windows Artifacts
+      - name: Package Windows Release
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/Standalone, dist/VST3
+          Copy-Item -Recurse -Force build/ThunderFuzz_artefacts/Release/Standalone/* dist/Standalone/
+          Copy-Item -Recurse -Force build/ThunderFuzz_artefacts/Release/VST3/* dist/VST3/
+          Compress-Archive -Path dist/* -DestinationPath ThunderFuzz-Pro-Windows.zip -Force
+
+      - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ThunderFuzz-Windows
-          path: |
-            build/ThunderFuzz_artefacts/Release/Standalone/
-            build/ThunderFuzz_artefacts/Release/VST3/
+          name: ThunderFuzz-Pro-Windows
+          path: ThunderFuzz-Pro-Windows.zip
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.0.${{ github.run_number }}
+          name: ThunderFuzz Pro v2.0.${{ github.run_number }}
+          files: ThunderFuzz-Pro-Windows.zip
+          make_latest: true
