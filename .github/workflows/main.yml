@@ -1,0 +1,28 @@
+name: Build ThunderFuzz (Windows)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build VST3 and Standalone
+        run: cmake --build build --config Release --parallel
+
+      - name: Upload ThunderFuzz Windows Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ThunderFuzz-Windows
+          path: |
+            build/ThunderFuzz_artefacts/Release/Standalone/
+            build/ThunderFuzz_artefacts/Release/VST3/
