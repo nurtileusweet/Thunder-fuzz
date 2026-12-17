@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(ThunderFuzz VERSION 1.0.0)
+project(ThunderFuzz VERSION 2.0.0)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -23,7 +23,7 @@ juce_add_plugin(ThunderFuzz
     PLUGIN_MANUFACTURER_CODE Diya
     PLUGIN_CODE Thfz
     FORMATS VST3 Standalone
-    PRODUCT_NAME "ThunderFuzz"
+    PRODUCT_NAME "ThunderFuzz Pro"
 )
 
 target_sources(ThunderFuzz PRIVATE
@@ -35,6 +35,7 @@ target_compile_definitions(ThunderFuzz PUBLIC
     JUCE_WEB_BROWSER=0
     JUCE_USE_CURL=0
     JUCE_VST3_CAN_REPLACE_VST2=0
+    JUCE_DISPLAY_SPLASH_SCREEN=0
 )
 
 target_link_libraries(ThunderFuzz PRIVATE
